@@ -563,6 +563,7 @@
     var selAt = function (p) {
       var ss = function (a, b) { var v = Math.max(0, Math.min(1, (p - a) / (b - a))); return v * v * (3 - 2 * v); };
       var q2 = SP_OFF[1] / SP_OFF[2];
+      if (COMPACT_Q.matches) return q2 * ss(0, 0.34) + (1 - q2) * ss(0.36, 0.68);
       return q2 * ss(0.2333, 0.4333) + (1 - q2) * ss(0.5667, 0.7667);
     };
     var placeSel = function () {
@@ -586,7 +587,7 @@
       if (orbit) gsap.to(orbit, { rotation: -120 * i, svgOrigin: '50 50', duration: 1.4, ease: 'power3.inOut', overwrite: true });
     };
     if (sel) {
-      ScrollTrigger.create({ trigger: planSec, start: 'top 55%', onEnter: function () { placeSel(); sel.classList.add('is-on'); planSec.classList.add('is-sel'); },
+      ScrollTrigger.create({ trigger: planSec, start: function () { return COMPACT_Q.matches ? 'top 92%' : 'top 55%'; }, onEnter: function () { placeSel(); sel.classList.add('is-on'); planSec.classList.add('is-sel'); },
         onLeaveBack: function () { sel.classList.remove('is-on'); planSec.classList.remove('is-sel'); },
         onRefresh: placeSel });
       placeSel();
@@ -595,7 +596,7 @@
       ScrollTrigger.create({ trigger: planSec, start: 'top top', end: '+=160%', pin: true,
         onUpdate: function (s) { setStep(Math.min(2, Math.floor(s.progress * 3 * 0.999))); drawSel(selAt(s.progress)); } });
     });
-    gsap.from('[data-disc]', { scale: 0.85, opacity: 0, duration: 1.6, ease: E, scrollTrigger: { trigger: planSec, start: 'top 75%', once: true } });
+    gsap.from('[data-disc]', { scale: COMPACT_Q.matches ? 0.94 : 0.85, opacity: 0, duration: COMPACT_Q.matches ? 0.5 : 1.6, ease: E, scrollTrigger: { trigger: planSec, start: COMPACT_Q.matches ? 'top 95%' : 'top 75%', once: true } });
   }
   var sediW = $('[data-sedi]');
   if (sediW && lenis) {

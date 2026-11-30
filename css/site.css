@@ -774,7 +774,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .plan__sel.is-on { opacity: 1; transform: none; }
 .plan__sel::after { content: ""; position: absolute; right: -3px; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: #fff;
   box-shadow: 0 0 6px rgba(255, 255, 255, .6); display: none; }
-@media (max-width: 900px), (max-aspect-ratio: 4/5), (max-height: 500px) and (pointer: coarse) { .plan__sel { display: none; } .disc__lab { font-size: 27px; } }
+@media (max-width: 900px), (max-aspect-ratio: 4/5), (max-height: 500px) and (pointer: coarse) { .plan__sel { display: none; } .disc__lab { font-size: 27px; } .disc__marks { transition: opacity .25s 0s; } }
 @media (max-height: 500px) and (pointer: coarse) { .disc__marks { display: none; } }
 .no-motion .plan__sel, .no-motion .disc__marks { display: none; }
 .map__pin { left: 44.7%; top: 38.5%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #ff00ff;
