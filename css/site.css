@@ -949,8 +949,10 @@ main:focus { outline: none; }
   .plan__steps { gap: 20px; }
   .plan__step { grid-area: auto; opacity: 1; transform: none; }
 }
-.nav .nav__cta, .nav.is-foot .nav__cta { color: #fff; background: #ff00ff; border-color: #ff00ff; }
-@media (hover: hover) { .nav .nav__cta:hover { color: #fff; background: #e000e0; border-color: #e000e0; } }
+.nav .nav__cta { color: #fff; background: #000; border-color: #000; }
+@media (hover: hover) { .nav .nav__cta:hover { color: #fff; background: #26262a; border-color: #26262a; } }
+.nav.is-foot .nav__cta, .nav.is-team .nav__cta { color: #0b0b0c; background: #fff; border-color: #fff; }
+@media (hover: hover) { .nav.is-foot .nav__cta:hover, .nav.is-team .nav__cta:hover { color: #0b0b0c; background: #ececee; border-color: #ececee; } }
 @media (min-width: 901px) and (min-aspect-ratio: 4/5) and (min-height: 501px), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: fine), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: none) {
   .intro--tav .intro__text { max-width: 16.6em; }
   .casc__text--long .body { font-size: max(15px, calc(24 * var(--px))); line-height: 1.4; }
