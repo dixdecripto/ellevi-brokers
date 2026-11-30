@@ -41,7 +41,11 @@
     if (!nav) return;
     nav.classList.toggle('is-glass', window.scrollY > 24);
     var foot = $('.foot');
-    nav.classList.toggle('is-foot', !!foot && foot.getBoundingClientRect().top <= nav.offsetHeight);
+    var fLink = $('.foot__links a');
+    var fTop = fLink ? fLink.getBoundingClientRect().top : (foot ? foot.getBoundingClientRect().top : Infinity);
+    nav.classList.toggle('is-foot', !!foot && (foot.getBoundingClientRect().top <= nav.offsetHeight || fTop <= nav.offsetHeight + 56));
+    var team = $('.team');
+    if (team) { var tr = team.getBoundingClientRect(); nav.classList.toggle('is-team', tr.top <= nav.offsetHeight / 2 && tr.bottom > nav.offsetHeight); }
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
@@ -99,20 +103,92 @@
       $$('[required]', form).forEach(function (el) { var on = bad.indexOf(el) > -1; el.setAttribute('aria-invalid', on ? 'true' : 'false'); el.closest('.field, .consent').classList.toggle('is-err', on); });
       msg.classList.toggle('is-err', !!bad.length);
       if (bad.length) { msg.textContent = badMail && bad.length === 1 ? (EN ? 'Please check your email address.' : 'Controlla l’indirizzo e-mail.') : (EN ? 'Please fill in the fields marked with an asterisk and give your privacy consent.' : 'Completa i campi con l’asterisco e il consenso privacy.'); msg.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(function () { bad[0].focus({ preventScroll: true }); }, 500); return; }
-      msg.textContent = EN ? 'Thank you. This is a preview: on the live site your request will be sent to info@ellevibrokers.it.' : 'Grazie. Questa è un’anteprima: nel sito definitivo la richiesta arriverà a info@ellevibrokers.it.';
-      form.reset(); $$('.field', form).forEach(function (f) { f.classList.remove('has-val'); });
+      var btn = $('button[type=submit]', form); var data = new FormData(form); data.append('lingua', EN ? 'en' : 'it');
+      var val = function (n) { return (data.get(n) || '').toString().trim(); };
+      var perPosta = function () {
+        var righe = [(EN ? 'Name: ' : 'Nome: ') + val('nome') + ' ' + val('cognome'), (EN ? 'Company: ' : 'Azienda: ') + (val('azienda') || '-'), (EN ? 'Phone: ' : 'Telefono: ') + val('telefono'), 'E-mail: ' + val('email'), (EN ? 'Office: ' : 'Sede: ') + (val('sede') || '-'), '', val('messaggio')];
+        var a = document.createElement('a');
+        a.href = 'mailto:info@ellevibrokers.it?subject=' + encodeURIComponent((EN ? 'Request from the website: ' : 'Richiesta dal sito: ') + val('nome') + ' ' + val('cognome')) + '&body=' + encodeURIComponent(righe.join('\n'));
+        a.textContent = EN ? 'open the message ready to send in your email' : 'apri il messaggio già pronto nella tua posta';
+        msg.classList.add('is-err'); msg.textContent = EN ? 'We could not send from the site: ' : 'Non siamo riusciti a inviare dal sito: ';
+        msg.appendChild(a); msg.appendChild(document.createTextNode('.'));
+      };
+      btn.disabled = true; msg.textContent = EN ? 'Sending…' : 'Invio in corso…';
+      fetch((EN ? '../' : '') + 'invia.php', { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+        .then(function (o) {
+          if (o.j && o.j.ok) {
+            msg.classList.remove('is-err'); msg.textContent = EN ? 'Thank you. Your request has been sent: we will get back to you shortly.' : 'Grazie. La richiesta è stata inviata: ti rispondiamo al più presto.';
+            form.reset(); $$('.field', form).forEach(function (f) { f.classList.remove('has-val'); });
+          } else if (o.s === 422) {
+            msg.classList.add('is-err'); msg.textContent = EN ? 'Please check the fields and try again.' : 'Controlla i campi e riprova.';
+          } else { perPosta(); }
+        })
+        .catch(perPosta)
+        .then(function () { btn.disabled = false; });
     });
   }
   function setRollOn(li) {
     var lis = $$('li', li.parentNode), k = lis.indexOf(li);
     lis.forEach(function (x, i) { x.classList.toggle('is-on', x === li); x.setAttribute('data-d', Math.abs(i - k)); x.style.removeProperty('--a'); });
   }
+  function setRollOpen(li, open) {
+    $$('li', li.parentNode).forEach(function (x) {
+      var o = x === li && open; x.classList.toggle('is-open', o);
+      if (x.classList.contains('has-cap')) $('button', x).setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+    if (window.ScrollTrigger && window.matchMedia(Q_TEL).matches) setTimeout(function () { ScrollTrigger.refresh(); }, 560);
+  }
   $$('[data-roll] li').forEach(function (li) {
     var b = $('button', li);
-    b.addEventListener('click', function () { setRollOn(li); });
+    b.addEventListener('click', function () { setRollOn(li); if (li.classList.contains('has-cap')) setRollOpen(li, !li.classList.contains('is-open')); });
     b.addEventListener('focus', function () { setRollOn(li); });
-
   });
+
+  
+  var gal = $('[data-gal]');
+  if (gal) {
+    var slides = $$('[data-slide]', gal), gi = 0, galFrom = null;
+    var galShow = function (i) { gi = (i + slides.length) % slides.length; slides.forEach(function (s, k) { s.classList.toggle('is-on', k === gi); s.setAttribute('aria-hidden', k === gi ? 'false' : 'true'); }); };
+    var galSet = function (open) {
+      gal.classList.toggle('is-open', open);
+      if (lenis) { open ? lenis.stop() : lenis.start(); }
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) $('[data-gal-close]', gal).focus({ preventScroll: true }); else if (galFrom) galFrom.focus({ preventScroll: true });
+    };
+    $$('[data-gal-open]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var key = b.getAttribute('data-gal-open'), k = slides.map(function (s) { return s.getAttribute('data-sede'); }).indexOf(key);
+        galFrom = b; galShow(k < 0 ? 0 : k); galSet(true);
+      });
+    });
+    $('[data-gal-close]', gal).addEventListener('click', function () { galSet(false); });
+    $('[data-gal-prev]', gal).addEventListener('click', function () { galShow(gi - 1); });
+    $('[data-gal-next]', gal).addEventListener('click', function () { galShow(gi + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (!gal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { galSet(false); return; }
+      if (e.key === 'ArrowLeft') { galShow(gi - 1); return; }
+      if (e.key === 'ArrowRight') { galShow(gi + 1); return; }
+      if (e.key === 'Tab') {
+        var f = $$('button', gal), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    var gx = null, gy = 0;
+    var stg = $('[data-gal-stage]', gal);
+    stg.addEventListener('pointerdown', function (e) { gx = e.clientX; gy = e.clientY; });
+    stg.addEventListener('pointerup', function (e) {
+      if (gx === null) return; var dx = e.clientX - gx, dy = e.clientY - gy; gx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) galShow(gi + (dx < 0 ? 1 : -1));
+    });
+    stg.addEventListener('pointercancel', function () { gx = null; });
+    stg.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    galShow(0);
+    window.addEventListener('pagehide', function () { if (gal.classList.contains('is-open')) galSet(false); });
+  }
 
   
   var COMPACT_Q = window.matchMedia(Q_TEL);
@@ -325,6 +401,9 @@
       var lead = $('[data-lead-ph]', sec);
       var tl = gsap.timeline({ scrollTrigger: { trigger: pinEl, start: 'top top', end: lead ? '+=280%' : '+=230%', pin: true, scrub: lead ? 1.6 : 0.9, refreshPriority: 2, invalidateOnRefresh: true } });
       tl.set({}, {}, 1);
+      var txt = $('[data-casc-text]', sec);
+      var tyNow = function () { return parseFloat(getComputedStyle(txt).getPropertyValue('--ty')) || 0; };
+      if (txt) tl.fromTo(txt, { '--ty': '0px' }, { '--ty': function () { return -Math.max(0, stage.offsetTop + txt.offsetTop - tyNow() + txt.offsetHeight + 28 - pinEl.clientHeight) + 'px'; }, ease: 'none', duration: lead ? 0.3 : 0.2, immediateRender: false }, 0);
       var after = false; // dal 14/10 la schermata testo dell'About ha la sua foto che scorre: la cascata parte come nelle aree
       phs.forEach(function (f, i) {
         var side = cx(f) < 960 ? 1 : -1, t0 = after ? i * 0.13 : 0.2 + i * 0.13, d = 0.4;
@@ -421,12 +500,15 @@
     if (!pinEl || !n) return;
     gsap.matchMedia().add(Q_DESK, function () {
       var cur = -1, pitch = 0;
-      var measure = function () { pitch = lis[0].offsetHeight; };
+      var measure = function () { pitch = Math.min.apply(null, lis.map(function (li) { return li.offsetHeight; })); };
       var draw = function (pos) {
         gsap.set(ul, { y: (rest - pos) * pitch });
         lis.forEach(function (li, i) { li.style.setProperty('--a', rollAlpha(i - pos).toFixed(3)); });
         var k = Math.round(pos);
-        if (k !== cur) { cur = k; lis.forEach(function (li, i) { li.classList.toggle('is-on', i === k); li.setAttribute('data-d', Math.abs(i - k)); }); }
+        if (k !== cur) {
+          cur = k; lis.forEach(function (li, i) { li.classList.toggle('is-on', i === k); li.setAttribute('data-d', Math.abs(i - k)); });
+          lis.forEach(function (li, i) { if (i !== k && li.classList.contains('is-open')) setRollOpen(li, false); });
+        }
       };
       var detent = function (p, k) {
         var x = p * k, i = Math.floor(x), f = x - i;
@@ -442,7 +524,7 @@
     });
     gsap.matchMedia().add(Q_TEL, function () {
       lis.forEach(function (li) {
-        ScrollTrigger.create({ trigger: li, start: 'top 58%', end: 'bottom 42%', onToggle: function (s) { if (s.isActive) setRollOn(li); } });
+        ScrollTrigger.create({ trigger: li, start: 'top 58%', end: 'bottom 42%', onToggle: function (s) { if (s.isActive && !$('li.is-open', ul)) setRollOn(li); } });
       });
     });
   });
@@ -507,6 +589,28 @@
         onUpdate: function (s) { setStep(Math.min(2, Math.floor(s.progress * 3 * 0.999))); drawSel(selAt(s.progress)); } });
     });
     gsap.from('[data-disc]', { scale: 0.85, opacity: 0, duration: 1.6, ease: E, scrollTrigger: { trigger: planSec, start: 'top 75%', once: true } });
+  }
+  var sediW = $('[data-sedi]');
+  if (sediW && lenis) {
+    gsap.matchMedia().add(Q_DESK, function () {
+      var t = 0, snapping = false;
+      var go = function () {
+        clearTimeout(t);
+        if (snapping) return;
+        t = setTimeout(function () {
+          var y = window.scrollY, H = window.innerHeight;
+          var tops = $$('[data-sede]', sediW).map(function (s) { return Math.round(s.getBoundingClientRect().top + y); });
+          if (y < tops[0] - H * 0.35 || y > tops[tops.length - 1] + H * 0.35) return;
+          var best = tops.reduce(function (a, b) { return Math.abs(b - y) < Math.abs(a - y) ? b : a; });
+          if (Math.abs(best - y) < 3) return;
+          snapping = true;
+          lenis.scrollTo(best, { duration: 0.9, onComplete: function () { snapping = false; } });
+          setTimeout(function () { snapping = false; }, 1200);
+        }, 160);
+      };
+      var off = lenis.on('scroll', go);
+      return function () { clearTimeout(t); if (typeof off === 'function') off(); };
+    });
   }
   $$('[data-zoomin]').forEach(function (m) {
     gsap.from(m, { clipPath: 'inset(12% 12% 12% 12%)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: m, start: 'top 88%', once: true } });

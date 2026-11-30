@@ -22,14 +22,14 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function(h){h.classList.add('js-wait');function f(){if(h.classList.contains('js-wait')){h.classList.remove('js-wait');h.classList.add('js-late')}}setTimeout(f,4000);addEventListener('load',f)})(document.documentElement)}</script>
 <link rel="preload" href="fonts/Jost-wght.ttf?v=20261014a" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261106b">
+<link rel="stylesheet" href="css/site.css?v=20261130c">
 </head>
 <body>
 <a class="skip" href="#top">Salta al contenuto</a>
 <header class="nav" data-nav>
   <button class="nav__index" type="button" aria-controls="menu" aria-expanded="false" data-menu-open><i aria-hidden="true"></i>Index</button>
   <a class="nav__here" href="./">Home</a>
-  <div class="nav__right"><nav class="nav__lang" aria-label="Lingua / Language"><a href="contatti.html" aria-current="true" lang="it">IT</a><a href="en/contatti.html" lang="en">EN</a></nav><a class="pill pill--dark nav__cta" href="contatti.html">Contatti</a></div>
+  <div class="nav__right"><nav class="nav__lang" aria-label="Lingua / Language"><a href="contatti.html" aria-current="true" lang="it">IT</a><a href="en/contatti.html" lang="en">EN</a></nav><a class="pill nav__cta" href="contatti.html">Parliamo</a></div>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu data-lenis-prevent>
   <button class="menu__close" type="button" data-menu-close>Close</button>
@@ -37,12 +37,18 @@
     <ul class="menu__links"><li><a href="./">Home</a></li><li><a href="about.html">About</a></li><li><a href="insurance.html">Insurance</a></li><li><a href="credit.html">Credit</a></li><li><a href="training.html">Training</a></li><li><a href="contatti.html" aria-current="page">Contatti</a></li></ul>
     <div class="menu__info">
       <div><h3>Dati</h3><p>Partita IVA</p><p>IT09652231219</p><p>Iscrizione Albo</p><p>RUI sez. B n. B000676060</p><p>Società soggetta a vigilanza IVASS</p></div>
-      <div><h3>Policies</h3><p><span class="soon" title="Pagina in arrivo">Legal Policy</span></p><p><span class="soon" title="Pagina in arrivo">Privacy Policy</span></p><p><span class="soon" title="Pagina in arrivo">Cookie Policy</span></p></div>
-      <div><h3>Link</h3><p>LinkedIn</p><p>Facebook</p></div>
+      <div><h3>Policies</h3><p><a href="legal.html">Legal Policy</a></p><p><a href="privacy.html">Privacy Policy</a></p><p><span class="soon" title="Pagina in arrivo">Cookie Policy</span></p></div>
+      <div><h3>Link</h3><p><a href="https://www.linkedin.com/company/ellevi-brokers/" target="_blank" rel="noopener">LinkedIn</a></p><p><a href="https://www.facebook.com/p/Ellevi-Brokers-61565357052242/" target="_blank" rel="noopener">Facebook</a></p></div>
       <div><h3>Download</h3><div class="stores"><img src="img/c-store.svg" alt="" width="158" height="120"><a class="stores__a stores__a--ios" href="https://apps.apple.com/it/app/ellevi-brokers/id6458102238" target="_blank" rel="noopener" aria-label="Scarica da App Store"></a><a class="stores__a stores__a--play" href="https://play.google.com/store/apps/details?id=it.ellevibrokers.app" target="_blank" rel="noopener" aria-label="Scarica da Google Play"></a></div></div>
     </div>
   </div>
   <div class="menu__foot"><span>ELLEVI BROKERS S.R.L.</span><div class="menu__foot-r"><span><a href="crediti.html">Copyright and License</a></span><span>© 2026</span></div></div>
+</div>
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-label="Galleria delle sedi" data-gal data-lenis-prevent>
+  <button class="gal__close" type="button" data-gal-close>Close</button>
+  <div class="gal__stage" data-gal-stage><figure class="gal__slide" data-slide data-sede="napoli"><div class="gal__frame"><img src="img/c-citta-1.jpg" alt="Napoli" loading="lazy"></div><figcaption class="gal__lab">Ellevi <span>Napoli</span></figcaption></figure><figure class="gal__slide" data-slide data-sede="roma"><div class="gal__frame"><img src="img/c-citta-2.jpg" alt="Roma" loading="lazy"></div><figcaption class="gal__lab">Ellevi <span>Roma</span></figcaption></figure><figure class="gal__slide" data-slide data-sede="macerata"><div class="gal__frame"><img src="img/c-citta-3.jpg" alt="Macerata" loading="lazy"></div><figcaption class="gal__lab">Ellevi <span>Macerata</span></figcaption></figure></div>
+  <button class="gal__nav gal__nav--prev" type="button" data-gal-prev aria-label="Foto precedente"><i aria-hidden="true"></i></button>
+  <button class="gal__nav gal__nav--next" type="button" data-gal-next aria-label="Foto successiva"><i aria-hidden="true"></i></button>
 </div>
 <main id="top" tabindex="-1" data-page="contatti">
 <section class="sec intro intro--tav" data-sec>
@@ -52,37 +58,59 @@
     <div data-rise><a class="pill " href="#modulo">Contatti</a></div>
   </div></div>
 </section>
-<div class="band band--light" data-band><img src="img/c-hero-contatti.jpg" alt="" loading="eager"></div><div id="modulo"></div><section class="sec contact" data-sec>
+<div class="band band--light" data-band><img src="img/d-hero-contatti.jpg" alt="" loading="eager"></div><div id="modulo"></div><section class="sec contact" data-sec>
   <div class="cols">
     <div class="col-left">
       <h2 class="h-up split" data-split>Entra in<br>contatto</h2>
-      <address data-rise>
-        <span>Via Francesco Crispi 73/75</span><span>80121 Napoli (NA)</span>
-        <a href="tel:+390812185820">+39 081 2185820</a><a href="mailto:info@ellevibrokers.it">info@ellevibrokers.it</a><a href="mailto:ellevibrokers@pec.it">ellevibrokers@pec.it</a>
-      </address>
+      <p class="small" data-rise>Compila la form di contatto per richiedere maggiori informazioni sulle risorse e sui servizi disponibili o per esporre il tuo briefing di progetto.</p>
     </div>
     <div class="col-text">
       <form class="form" data-form data-rise novalidate>
         <div class="field"><label for="nome">Nome*</label><input id="nome" name="nome" type="text" autocomplete="given-name" required></div><div class="field"><label for="cognome">Cognome*</label><input id="cognome" name="cognome" type="text" autocomplete="family-name" required></div><div class="field"><label for="azienda">Azienda</label><input id="azienda" name="azienda" type="text" autocomplete="organization"></div><div class="field"><label for="telefono">Telefono*</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" required></div><div class="field"><label for="email">E-mail*</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="field"><label for="sede">Sede</label><input id="sede" name="sede" type="text" autocomplete="address-level2"></div><div class="field"><label for="messaggio">Messaggio*</label><textarea id="messaggio" name="messaggio" rows="3" required></textarea></div>
-        <label class="consent" for="privacy"><input id="privacy" type="checkbox" required><span>Presto il consenso al trattamento dei dati personali ai sensi del Regolamento UE 2016/679 e dell’art. 13 del D.Lgs. 196/2003. Resta salva la facoltà dell’assicurato o del contraente di presentare reclamo per iscritto a Ellevi Brokers S.r.l., Via Francesco Crispi 73/75, 80121 Napoli, oppure all’IVASS, Via del Quirinale 21, 00187 Roma.</span></label>
+        <p class="hp" aria-hidden="true"><label for="sito">Sito web</label><input id="sito" name="sito" type="text" tabindex="-1" autocomplete="off"></p>
+        <label class="consent" for="privacy"><input id="privacy" name="privacy" value="1" type="checkbox" required><span>Presto il consenso al <a href="privacy.html">trattamento dei dati personali</a> ai sensi del Regolamento UE 2016/679 e dell’art. 13 del D.Lgs. 196/2003. Resta salva la facoltà dell’assicurato o del contraente di presentare reclamo per iscritto a Ellevi Brokers S.r.l., Via Francesco Crispi 73/75, 80121 Napoli, oppure all’IVASS, Via del Quirinale 21, 00187 Roma.</span></label>
         <button class="pill pill--dark" type="submit">Invia</button>
         <p class="form__msg" data-form-msg role="status"></p>
       </form>
     </div>
   </div>
-</section><section class="sec map" data-sec>
-  <a class="map__frame" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Francesco+Crispi+73,+80121+Napoli" target="_blank" rel="noopener" data-zoomin>
-    <img src="img/c-mappa.jpg" alt="Mappa di Napoli con la sede di Ellevi Brokers in Via Francesco Crispi" loading="lazy"><span class="map__pin"></span>
-  </a>
-  <div class="map__links label"><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Francesco+Crispi+73,+80121+Napoli" target="_blank" rel="noopener">Google Maps</a><a href="https://maps.apple.com/?q=Via+Francesco+Crispi+73,+80121+Napoli" target="_blank" rel="noopener">Apple Maps</a></div>
-</section><section class="sec stack-sec fade-bottom" data-sec data-stacksec>
+</section><div class="sedi" data-sedi>
+<section class="sec sede" data-sec data-sede>
+  <div class="sede__stage">
+    <div class="sede__text">
+      <p class="eyebrow label" data-rise>Sede di Napoli</p>
+      <address data-rise><span>Via Francesco Crispi 73/75</span><span>80121 Napoli (NA)</span><a href="tel:+390812185820">+39 081 2185820</a><a href="mailto:info@ellevibrokers.it">info@ellevibrokers.it</a><a href="mailto:ellevibrokers@pec.it">ellevibrokers@pec.it</a></address>
+    </div>
+    <div class="sede__map">
+      <a class="sede__frame" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Francesco+Crispi+73%2C+80121+Napoli" target="_blank" rel="noopener" data-zoomin>
+        <img src="img/d-mappa-napoli.jpg" alt="Mappa di Napoli con la sede di Ellevi Brokers in Via Francesco Crispi" loading="lazy" width="1600" height="1496"><span class="map__pin" style="left:49.74%;top:39.14%"></span>
+      </a>
+      <p class="sede__links label">Apri in <a href="https://maps.apple.com/?q=Via+Francesco+Crispi+73%2C+80121+Napoli" target="_blank" rel="noopener">Apple Maps</a> / <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Francesco+Crispi+73%2C+80121+Napoli" target="_blank" rel="noopener">Google Maps</a></p>
+    </div>
+  </div>
+</section>
+<section class="sec sede" data-sec data-sede>
+  <div class="sede__stage">
+    <div class="sede__text">
+      <p class="eyebrow label" data-rise>Sede di Roma</p>
+      <address data-rise><span>Via Boezio 2</span><span>00193 Roma (RM)</span><a href="mailto:info@ellevibrokers.it">info@ellevibrokers.it</a><a href="mailto:ellevibrokers@pec.it">ellevibrokers@pec.it</a></address>
+    </div>
+    <div class="sede__map">
+      <a class="sede__frame" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Boezio+2%2C+00193+Roma" target="_blank" rel="noopener" data-zoomin>
+        <img src="img/d-mappa-roma.jpg" alt="Mappa di Roma con la sede di Ellevi Brokers in Via Boezio" loading="lazy" width="1600" height="1496"><span class="map__pin" style="left:30.26%;top:35.16%"></span>
+      </a>
+      <p class="sede__links label">Apri in <a href="https://maps.apple.com/?q=Via+Boezio+2%2C+00193+Roma" target="_blank" rel="noopener">Apple Maps</a> / <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Boezio+2%2C+00193+Roma" target="_blank" rel="noopener">Google Maps</a></p>
+    </div>
+  </div>
+</section>
+</div><section class="sec stack-sec fade-bottom" data-sec data-stacksec>
   <div class="cols" data-stack-pin>
     <div class="col-left">
       <h2 class="h-up split" data-split>Un mondo<br>in continua<br>evoluzione</h2>
       <p class="small" data-rise>Efficienza e tecnologia ci consentono di arrivare ovunque, superando ogni concetto territoriale. Crediamo fortemente nelle persone e miriamo al contatto diretto con i nostri partner, perché sinergia e complicità sono le fondamenta di una relazione solida e duratura.</p>
       <div data-rise><a class="pill " href="#modulo">Diventa partner</a></div>
     </div>
-    <div class="stack" data-stack><figure class="card" data-card style="margin:0"><img src="img/c-citta-3.jpg" alt="Macerata" loading="lazy"><span class="pill pill--light">Macerata</span></figure><figure class="card" data-card style="margin:0"><img src="img/c-citta-2.jpg" alt="Roma" loading="lazy"><span class="pill pill--light">Roma</span></figure><figure class="card is-on" data-card style="margin:0"><img src="img/c-citta-1.jpg" alt="Napoli" loading="lazy"><span class="pill pill--light">Napoli</span></figure></div>
+    <div class="stack" data-stack><figure class="card" data-card style="margin:0"><img src="img/c-citta-3.jpg" alt="Macerata" loading="lazy"><button class="pill pill--light" type="button" data-gal-open="macerata" aria-haspopup="dialog" aria-controls="gal">Macerata</button></figure><figure class="card" data-card style="margin:0"><img src="img/c-citta-2.jpg" alt="Roma" loading="lazy"><button class="pill pill--light" type="button" data-gal-open="roma" aria-haspopup="dialog" aria-controls="gal">Roma</button></figure><figure class="card is-on" data-card style="margin:0"><img src="img/c-citta-1.jpg" alt="Napoli" loading="lazy"><button class="pill pill--light" type="button" data-gal-open="napoli" aria-haspopup="dialog" aria-controls="gal">Napoli</button></figure></div>
   </div>
   <div class="sec-base"><span>ELLEVI BROKERS S.R.L.</span><span><a href="crediti.html">Copyright and License</a></span><span>© 2026</span></div>
 </section>
@@ -91,9 +119,9 @@
   <div class="foot__body">
     <nav aria-label="Pagine"><ul class="foot__links" data-foot-links><li><a href="./"><span>Home</span></a></li><li><a href="about.html"><span>About</span></a></li><li><a href="insurance.html"><span>Insurance</span></a></li><li><a href="credit.html"><span>Credit</span></a></li><li><a href="training.html"><span>Training</span></a></li><li><a href="contatti.html" aria-current="page"><span>Contatti</span></a></li></ul></nav>
     <div class="foot__info">
-      <div class="foot__pol"><h3>Policies</h3><p><span class="soon" title="Pagina in arrivo">Legal Policy</span></p><p><span class="soon" title="Pagina in arrivo">Privacy Policy</span></p><p><span class="soon" title="Pagina in arrivo">Cookie Policy</span></p></div>
+      <div class="foot__pol"><h3>Policies</h3><p><a href="legal.html">Legal Policy</a></p><p><a href="privacy.html">Privacy Policy</a></p><p><span class="soon" title="Pagina in arrivo">Cookie Policy</span></p></div>
       <div class="foot__dati"><h3>Dati</h3><p>Partita IVA</p><p>IT09652231219</p><p>Iscrizione Albo</p><p>RUI sez. B n. B000676060</p><p>Società soggetta a vigilanza IVASS</p></div>
-      <div class="foot__link"><h3>Link</h3><p><span class="soon" title="In arrivo">LinkedIn</span></p><p><span class="soon" title="In arrivo">Facebook</span></p></div>
+      <div class="foot__link"><h3>Link</h3><p><a href="https://www.linkedin.com/company/ellevi-brokers/" target="_blank" rel="noopener">LinkedIn</a></p><p><a href="https://www.facebook.com/p/Ellevi-Brokers-61565357052242/" target="_blank" rel="noopener">Facebook</a></p></div>
       <div class="foot__dl"><h3>Download</h3><div class="stores"><img src="img/c-store.svg" alt="" width="158" height="120" loading="lazy"><a class="stores__a stores__a--ios" href="https://apps.apple.com/it/app/ellevi-brokers/id6458102238" target="_blank" rel="noopener" aria-label="Scarica da App Store"></a><a class="stores__a stores__a--play" href="https://play.google.com/store/apps/details?id=it.ellevibrokers.app" target="_blank" rel="noopener" aria-label="Scarica da Google Play"></a></div></div>
     </div>
   </div>
@@ -102,6 +130,6 @@
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/site.js?v=20261106b"></script>
+<script src="js/site.js?v=20261130c"></script>
 </body>
 </html>
