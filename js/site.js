@@ -566,7 +566,8 @@
       return q2 * ss(0.2333, 0.4333) + (1 - q2) * ss(0.5667, 0.7667);
     };
     var placeSel = function () {
-      if (!sel || !disc || !marks || getComputedStyle(sel).display === 'none') return;
+      if (!sel || !disc || !marks) return;
+      if (getComputedStyle(sel).display === 'none') { spStart = 186.9 * Math.PI / 180; layoutMarks(); drawSel(spQ); return; }
       var st = steps[0], h = $('h2', st), p = $('p', st);
       var S = planSec.getBoundingClientRect(), D = disc.getBoundingClientRect(), Hr = h.getBoundingClientRect(), Pr = p.getBoundingClientRect();
       var sc = gsap.getProperty(disc, 'scale') || 1, w = D.width / sc;
