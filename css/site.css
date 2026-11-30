@@ -424,7 +424,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .consent { display: grid; grid-template-columns: 22px 1fr; gap: 12px; margin: 26px 0 22px; font-size: 11.5px; line-height: 1.5; color: var(--ink-2); }
 .consent input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ink); }
 .form .pill--dark { justify-self: start; min-width: 150px; height: 32px; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.hp { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .form__msg a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .form__msg { font-size: 14px; margin: 14px 0 0; min-height: 1.5em; color: var(--ink-2); }
 .map { padding-top: calc(var(--top) + 2vw); padding-bottom: clamp(50px, 6vw, 100px); }
@@ -822,7 +822,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .no-motion .plan__step { opacity: 1; transform: none; grid-area: auto; }
 .plan { overflow: clip; }
 .disc { overflow: hidden; border-radius: 50%; }
-html { overflow-x: clip; }
+html { overflow-x: hidden; overflow-x: clip; }
+html, body { max-width: 100%; overscroll-behavior-x: none; }
+body { overflow-x: hidden; overflow-x: clip; touch-action: pan-y pinch-zoom; }
 @media (min-width: 901px) and (min-aspect-ratio: 4/5) and (min-height: 501px), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: fine), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: none) {
   .form .pill--dark { min-width: max(128px, calc(175 * var(--pu))); height: max(30px, calc(38 * var(--pu))); min-height: 0;
     font-size: max(11px, calc(13 * var(--pu))); padding: 0 max(16px, calc(22 * var(--pu))); }

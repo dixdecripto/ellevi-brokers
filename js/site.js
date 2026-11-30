@@ -83,6 +83,12 @@
   });
 
   
+  var fermaLato = function () { if (window.scrollX) window.scrollTo(0, window.scrollY); };
+  window.addEventListener('scroll', fermaLato, { passive: true });
+  window.addEventListener('touchend', function () { setTimeout(fermaLato, 60); }, { passive: true });
+  window.addEventListener('orientationchange', function () { setTimeout(fermaLato, 300); });
+
+  
   var form = $('[data-form]');
   if (form) {
     $$('.field input, .field textarea', form).forEach(function (el) {
