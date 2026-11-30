@@ -10,7 +10,7 @@
   --teal: #4b7a8c;
   --teal-ink: #0d1a20;
   --glass: rgba(250, 250, 250, .58);
-  --f-sans: "Jost", "Futura", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  --f-sans: "Jost", "Avenir Next", system-ui, sans-serif; 
   --gut: max(16px, 2.5vw);            
   --top: clamp(64px, 7.6vw, 146px);    
   --s-intro: clamp(21px, 2.15vw, 34px);
