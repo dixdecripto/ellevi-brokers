@@ -1141,3 +1141,9 @@ main:focus { outline: none; }
   .roll__list li.is-on.has-cap button > span::after { opacity: 1; }
   .roll__list li.is-open button > span::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 7l6-6 6 6' fill='none' stroke='%230b0b0c' stroke-width='1'/%3E%3C/svg%3E"); }
 }
+.foot { background: var(--bg, #fff) !important; color: #1d1d1b !important; padding: 0 !important; }
+.foot__base { display: grid !important; grid-template-columns: 1fr auto 1fr !important; align-items: center; column-gap: 24px;
+  margin: 0 !important; padding: 28px clamp(16px, 2.9vw, 74px) !important; border-top: 1px solid rgba(0,0,0,.08); font-size: clamp(12px, .9vw, 16px) !important; }
+.foot__by { text-align: right; }
+.foot a { color: inherit; }
+@media (max-width: 640px) { .foot__base { grid-template-columns: 1fr !important; row-gap: 6px; text-align: left; } .foot__by { text-align: left; } }
