@@ -1148,3 +1148,5 @@ main:focus { outline: none; }
 .foot a { color: inherit; }
 @media (max-width: 640px) { .foot__base { grid-template-columns: 1fr !important; row-gap: 6px; text-align: left; } .foot__by { text-align: left; } }
 main > section:last-child .sec-base { display: none !important; }
+.foot { background: var(--teal) !important; color: #fff !important; }
+.foot__base { border-top: 0 !important; }
