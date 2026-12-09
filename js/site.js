@@ -43,7 +43,7 @@
     var foot = $('.foot');
     var fLink = $('.foot__links a');
     var fTop = fLink ? fLink.getBoundingClientRect().top : (foot ? foot.getBoundingClientRect().top : Infinity);
-    nav.classList.toggle('is-foot', !!foot && (foot.getBoundingClientRect().top <= nav.offsetHeight || fTop <= nav.offsetHeight + 56));
+    nav.classList.remove('is-foot');
     var team = $('.team');
     if (team) { var tr = team.getBoundingClientRect(); nav.classList.toggle('is-team', tr.top <= nav.offsetHeight / 2 && tr.bottom > nav.offsetHeight); }
   }
@@ -205,7 +205,7 @@
       if (x0 === null) return;
       var dx = e.clientX - x0, dy = e.clientY - y0;
       if (lock === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-      if (lock !== 'x' || Math.abs(dx) < 36 || !st._on) return;
+      if (lock !== 'x' || Math.abs(dx) < 24 || !st._on) return;
       var cards = st._cards, k = cards.indexOf(cards.filter(function (c) { return c.classList.contains('is-on'); })[0]);
       var n2 = Math.max(0, Math.min(cards.length - 1, k + (dx < 0 ? -1 : 1)));
       if (n2 !== k) st._on(cards[n2]);
@@ -235,7 +235,8 @@
       });
     }
     function on(c) {
-      var k = cards.indexOf(c);
+      var k = cards.indexOf(c), was = cards.indexOf(cards.filter(function (x) { return x.classList.contains('is-on'); })[0]);
+      if (was > -1 && was !== k) c.setAttribute('data-wipe', k < was ? 'l' : 'r');
       cards.forEach(function (x, i) { x.classList.toggle('is-on', x === c); x.setAttribute('data-d', Math.abs(i - k)); });
       labs();
     }
@@ -466,9 +467,7 @@
     });
     gsap.matchMedia().add(Q_TEL, function () {
       phs.forEach(function (f) {
-        if (!$('[data-lead-ph]', sec) && f === phs[0]) return;
-        var sp = parseFloat(f.getAttribute('data-casc-speed')) || 1;
-        gsap.fromTo(f, { y: 70 * sp }, { y: -50 * sp, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+        gsap.from(f, { y: 36, opacity: 0, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: f, start: 'top 92%', once: true } });
       });
     });
   });
@@ -594,7 +593,7 @@
     }
     gsap.matchMedia().add('(min-height: 501px), (min-width: 901px) and (pointer: fine), (min-width: 901px) and (pointer: none)', function () {
       ScrollTrigger.create({ trigger: planSec, start: 'top top', end: '+=160%', pin: true,
-        onUpdate: function (s) { setStep(Math.min(2, Math.floor(s.progress * 3 * 0.999))); drawSel(selAt(s.progress)); } });
+        onUpdate: function (s) { setStep(Math.min(2, Math.floor(s.progress * 3 * 0.999))); } });
     });
     gsap.from('[data-disc]', { scale: COMPACT_Q.matches ? 0.94 : 0.85, opacity: 0, duration: COMPACT_Q.matches ? 0.5 : 1.6, ease: E, scrollTrigger: { trigger: planSec, start: COMPACT_Q.matches ? 'top 95%' : 'top 75%', once: true } });
   }
