@@ -1183,14 +1183,6 @@ main:focus { outline: none; }
   .stack .card:not(.is-on) .pill, .stack .card:not(.is-on):not(.lab-ok) .pill { opacity: 1; transform: translateX(18px) rotate(-90deg); }
   .stack .card.is-on ~ .card .pill { left: calc(100% - 27px); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .stack .card.is-on[data-wipe="l"] { animation: stackWipeL .9s cubic-bezier(.22, .61, .36, 1) both; }
-  .stack .card.is-on[data-wipe="r"] { animation: stackWipeR .9s cubic-bezier(.22, .61, .36, 1) both; }
-}
-@keyframes stackWipeL { from { clip-path: inset(0 64% 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes stackWipeR { from { clip-path: inset(0 0 0 78%); } to { clip-path: inset(0 0 0 0); } }
-.stack .card { transition: height 1s cubic-bezier(.22, .61, .36, 1), z-index 0s .3s; }
-.stack .card.is-on { transition: height 1s cubic-bezier(.22, .61, .36, 1), z-index 0s; }
 .stack .card img { transition: filter .9s cubic-bezier(.22, .61, .36, 1); }
 .casc__text .lead, .stile-piatto .casc__text .lead { font-size: inherit; line-height: inherit; font-weight: 500; }
 .voce { display: block; font-weight: 500; }
@@ -1241,3 +1233,28 @@ main:focus { outline: none; }
   .team__pin { padding-top: 8vw; }
   .team .cols { position: static; }
 }
+@media (min-width: 901px) and (min-aspect-ratio: 4/5) and (min-height: 501px), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: fine), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: none) {
+  .intro--tav .intro__text { font-size: clamp(22px, 2.3vw, 46px); line-height: 1.22; max-width: 37.6vw; }
+  .intro:not(.intro--tav) .intro__text:not(.hero__text) { font-size: clamp(22px, 2.3vw, 46px); line-height: 1.22; }
+}
+@media (min-width: 901px) and (min-aspect-ratio: 4/5) and (min-height: 501px), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: fine), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: none) {
+  .casc__text:not(.casc__text--long) .body { font-size: max(15px, calc(24 * var(--px))); line-height: 1.4; }
+}
+.stack .card[data-slot] { --h: calc(var(--H) * .845); height: var(--h); width: calc(var(--h) / 1.41); aspect-ratio: auto; top: calc((var(--H) - var(--h)) / 2); transform: none;
+  transition: left 1s cubic-bezier(.45, 0, .2, 1), height 1s cubic-bezier(.45, 0, .2, 1), width 1s cubic-bezier(.45, 0, .2, 1), top 1s cubic-bezier(.45, 0, .2, 1), z-index 0s .36s; animation: none; clip-path: none; }
+.stack .card[data-slot="0"] { --k: .441; --h: var(--H); z-index: 3; }
+.stack .card[data-slot="1"] { --k: .212; --h: calc(var(--H) * .92); z-index: 2; }
+.stack .card[data-slot="2"] { --k: 0; --h: calc(var(--H) * .845); z-index: 1; }
+.stack .card[data-slot][data-jump] { transition: left 0s .36s, height 0s .36s, width 0s .36s, top 0s .36s, z-index 0s .36s; animation: stackJump 1.05s cubic-bezier(.45, 0, .2, 1) both; }
+@media (min-width: 901px) and (min-aspect-ratio: 4/5) and (min-height: 501px), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: fine), (min-width: 901px) and (min-aspect-ratio: 4/5) and (pointer: none) {
+  .stack .card[data-slot="1"] .pill, .stack .card[data-slot="2"] .pill { left: 4%; }
+}
+@keyframes stackJump { 0% { opacity: 1; } 32% { opacity: 0; } 38% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .stack .card[data-slot], .stack .card[data-slot][data-jump] { transition: none; animation: none; } }
+@media (max-width: 900px), (max-aspect-ratio: 4/5), (max-height: 500px) and (pointer: coarse) {
+  .stack .card.is-on ~ .card .pill { left: 9px; }
+}
+.nav.is-team .nav__cta { color: #fff; background: #ff00ff; border-color: #ff00ff; }
+@media (hover: hover) { .nav.is-team .nav__cta:hover { color: #fff; background: #d900d9; border-color: #d900d9; } }
+@media (max-width: 900px), (max-aspect-ratio: 4/5), (max-height: 500px) and (pointer: coarse) { .foot__by { display: none !important; } }
+@media (max-width: 900px), (max-aspect-ratio: 4/5), (max-height: 500px) and (pointer: coarse) { .plan-next { position: relative; z-index: 2; margin-top: calc(-1 * var(--pull, 0px)); } }
